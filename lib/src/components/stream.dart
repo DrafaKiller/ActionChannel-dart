@@ -1,4 +1,4 @@
-part of 'controller.dart';
+part of '../controller.dart';
 
 class ChannelStream<In, Out, Return> extends Stream<Out> {
   final Stream<Out> _stream;
@@ -25,6 +25,6 @@ class ChannelStream<In, Out, Return> extends Stream<Out> {
 
   void _bind(ChannelController<In, Out, Return> controller) {
     _controller = controller;
-    _subscription = _stream.listen(_controller.onOutput);
+    _subscription = _stream.listen(_controller.onData);
   }
 }

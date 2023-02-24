@@ -12,7 +12,7 @@ typedef ChannelAction<In, Out, Return> = void Function(Return data, Out output, 
 
 /* -= Controller Callbacks =- */
 
-typedef ChannelInputCallback<In> = void Function(In input);
-typedef ChannelOutputCallback<Out> = void Function(Out output);
+typedef ChannelAddedCallback<In> = void Function(In input);
+typedef ChannelDataCallback<Out> = void Function(Out output);
 typedef ChannelListenCallback<Out> = void Function(StreamSubscription<Out> subscription);
 typedef ChannelCloseCallback = void Function();

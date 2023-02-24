@@ -9,7 +9,7 @@ Essentially it is a wrapper that acts as a sink and a stream, with additional lo
 
 ## Features
 
-- Allows the input type to be different from the output type, simplifying the entry point.
+- Allows the input/sink type to be different from the output/stream type, simplifying the entry point.
 - Handling of "replies", allowing it to be used as a request-response channel.
 
 ## Getting Started 
@@ -60,7 +60,7 @@ You can also use `.once()` to listen to the channel only once.
 Create a channel using `ChannelController`, creating a channel that handles the sink and stream, by itself.
 Abstracting the sink and stream creation.
 
-A controller needs a function that transforms the input type into the output type.
+A controller needs a function that transforms the input/sink data type into the output/stream data type.
 
 ```dart
 final channel = ChannelController<int, String, void>(
@@ -74,8 +74,8 @@ In addition, it offers callbacks and the ability to append and prepend them.
 final channel = ChannelController<int, String, void>(
   (int id) => 'User $id',
   
-  onInput: (id) => print('User $id added'),
-  onOutput: (user) => print('User "$user" received'),
+  onAdded: (id) => print('User $id added'),
+  onData: (user) => print('User "$user" received'),
   onListen: (subscription) => print('Channel listened'),
   onClose: () => print('Channel closed'),
 );

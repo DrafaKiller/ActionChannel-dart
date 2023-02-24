@@ -6,37 +6,37 @@ part 'sink.dart';
 part 'stream.dart';
 
 class ChannelController<In, Out, Return> extends Channel<In, Out, Return> {
-  @override ChannelSink<In, Out, Return> get input => super.input as ChannelSink<In, Out, Return>;
-  @override ChannelStream<In, Out, Return> get output => super.output as ChannelStream<In, Out, Return>;
+  @override ChannelSink<In, Out, Return> get sink => super.sink as ChannelSink<In, Out, Return>;
+  @override ChannelStream<In, Out, Return> get stream => super.stream as ChannelStream<In, Out, Return>;
   
   /* -= Callbacks =- */
 
-  /// Callback executed when data is sent to the input sink.
-  ChannelInputCallback<In>? onInput;
+  /// Callback executed when data is sent to the sink.
+  ChannelAddedCallback<In>? onAdded;
 
-  /// Callback executed when data is received from the output stream.
-  ChannelOutputCallback<Out>? onOutput;
+  /// Callback executed when data is received from the stream.
+  ChannelDataCallback<Out>? onData;
 
   /// Callback executed when the output stream is listened to.
   ChannelListenCallback<Out>? onListen;
 
-  /// Callback executed when the input sink is closed.
+  /// Callback executed when the sink is closed.
   ChannelCloseCallback? onClose;
 
   ChannelController._(
-    Sink<In> input,
-    Stream<Out> output,
+    Sink<In> sink,
+    Stream<Out> stream,
     {
       ChannelAction<In, Out, Return>? action,
       
-      this.onInput,
-      this.onOutput,
+      this.onAdded,
+      this.onData,
       this.onListen,
       this.onClose,
     }
-  ) : super(ChannelSink<In, Out, Return>(input), ChannelStream<In, Out, Return>(output), action: action) {
-    this.input._bind(this);
-    this.output._bind(this);
+  ) : super(ChannelSink<In, Out, Return>(sink), ChannelStream<In, Out, Return>(stream), action: action) {
+    this.sink._bind(this);
+    this.stream._bind(this);
   }
 
   factory ChannelController(
@@ -45,8 +45,8 @@ class ChannelController<In, Out, Return> extends Channel<In, Out, Return> {
       ChannelAction<In, Out, Return>? action,
       bool sync = false,
 
-      ChannelInputCallback<In>? onInput,
-      ChannelOutputCallback<Out>? onOutput,
+      ChannelAddedCallback<In>? onAdded,
+      ChannelDataCallback<Out>? onData,
       ChannelListenCallback<Out>? onListen,
       ChannelCloseCallback? onClose,
     }
@@ -61,8 +61,8 @@ class ChannelController<In, Out, Return> extends Channel<In, Out, Return> {
       output.stream,
       action: action,
       
-      onInput: onInput,
-      onOutput: onOutput,
+      onAdded: onAdded,
+      onData: onData,
       onListen: onListen,
       onClose: onClose,
     );
@@ -71,25 +71,25 @@ class ChannelController<In, Out, Return> extends Channel<In, Out, Return> {
   /* -= Extending Callbacks =- */
 
   void append({
-    ChannelInputCallback<In>? onInput,
-    ChannelOutputCallback<Out>? onOutput,
+    ChannelAddedCallback<In>? onAdded,
+    ChannelDataCallback<Out>? onData,
     ChannelListenCallback<Out>? onListen,
     ChannelCloseCallback? onClose,
   }) {
-    if (onInput != null) this.onInput = this.onInput?.append(onInput) ?? onInput;
-    if (onOutput != null) this.onOutput = this.onOutput?.append(onOutput) ?? onOutput;
+    if (onAdded != null) this.onAdded = this.onAdded?.append(onAdded) ?? onAdded;
+    if (onData != null) this.onData = this.onData?.append(onData) ?? onData;
     if (onListen != null) this.onListen = this.onListen?.append(onListen) ?? onListen;
     if (onClose != null) this.onClose = this.onClose?.append(onClose) ?? onClose;
   }
 
   void prepend({
-    ChannelInputCallback<In>? onInput,
-    ChannelOutputCallback<Out>? onOutput,
+    ChannelAddedCallback<In>? onAdded,
+    ChannelDataCallback<Out>? onData,
     ChannelListenCallback<Out>? onListen,
     ChannelCloseCallback? onClose,
   }) {
-    if (onInput != null) this.onInput = this.onInput?.prepend(onInput) ?? onInput;
-    if (onOutput != null) this.onOutput = this.onOutput?.prepend(onOutput) ?? onOutput;
+    if (onAdded != null) this.onAdded = this.onAdded?.prepend(onAdded) ?? onAdded;
+    if (onData != null) this.onData = this.onData?.prepend(onData) ?? onData;
     if (onListen != null) this.onListen = this.onListen?.prepend(onListen) ?? onListen;
     if (onClose != null) this.onClose = this.onClose?.prepend(onClose) ?? onClose;
   }

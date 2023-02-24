@@ -1,24 +1,20 @@
-part of 'controller.dart';
+part of '../controller.dart';
 
-class ChannelSink<In, Out, Return> extends Sink<In> {
-  final Sink<In> _sink;
-  late final ChannelController<In, Out, Return> _controller;
+class ChannelSink<In> extends Sink<In> {
+  final Sink<In> _instance;
+  final ChannelController<In, dynamic, dynamic> _controller;
 
-  ChannelSink(this._sink);
+  ChannelSink(this._instance, this._controller);
   
   @override
   void add(In data) {
-    _controller.onInput?.call(data);
-    _sink.add(data);
+    _controller.onAdded?.call(data);
+    _instance.add(data);
   }
   
   @override
   void close() {
-    _sink.close();
+    _instance.close();
     _controller.onClose?.call();
   }
-
-  /* -= Internal =- */
-
-  void _bind(ChannelController<In, Out, Return> controller) => _controller = controller;
 }

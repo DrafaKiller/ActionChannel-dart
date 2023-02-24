@@ -1,5 +1,5 @@
 name: channel_group
-description: Communication channel, that bundles a sink and a stream, with additional logic. Allows the input type to be different from the output type, simplifying the entry point.
+description: Communication channel that bundles a sink and a stream, with additional logic. Allows the input/sink type to be different from the output/stream type, simplifying the entry point.
 version: 0.0.1
 repository: https://github.com/DrafaKiller/ChannelGroup-dart
 issue_tracker: https://github.com/DrafaKiller/ChannelGroup-dart/issues

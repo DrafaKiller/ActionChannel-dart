@@ -1,15 +1,16 @@
 import 'dart:async';
 
-abstract class RawChannel<In, Out> extends Stream<Out> implements Sink<In> {
-  late final Sink<In> input;
-  late final Stream<Out> output;
+class RawChannel<In, Out> extends Stream<Out> implements Sink<In> {
+  late final Sink<In> sink;
+  late final Stream<Out> stream;
 
-  RawChannel(this.input, this.output);
+  RawChannel(this.sink, this.stream);
+  RawChannel.lazy();
 
   /* -= Sink - Input =- */
-  
-  @override void add(In data) => input.add(data);
-  @override void close() => input.close();
+
+  @override void add(In data) => sink.add(data);
+  @override void close() => sink.close();
 
   /* -= Stream - Output =- */
 
@@ -19,5 +20,5 @@ abstract class RawChannel<In, Out> extends Stream<Out> implements Sink<In> {
     Function? onError,
     void Function()? onDone,
     bool? cancelOnError
-  }) => output.listen(onData, onError: onError, onDone: onDone, cancelOnError: cancelOnError);
+  }) => stream.listen(onData, onError: onError, onDone: onDone, cancelOnError: cancelOnError);
 }

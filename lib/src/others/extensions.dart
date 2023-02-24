@@ -10,6 +10,20 @@ extension StreamChannelToChannel<InOut> on StreamChannel<InOut> {
   SingleChannel<InOut> toChannel() => SingleChannel(sink, stream);
 }
 
+extension RawChannelToChannel<In, Out> on RawChannel<In, Out> {
+  Channel<In, Out, void> toChannel() =>
+    this is Channel<In, Out, void>
+    ? this as Channel<In, Out, void>
+    : Channel(sink, stream);
+}
+
+extension ActionToChannel<In, Out, Response> on Action<In, Out, Response> {
+  Channel<In, Out, Response> toChannel() =>
+    this is Channel<In, Out, Response>
+    ? this as Channel<In, Out, Response>
+    : Channel(sink, stream, action: action);
+}
+
 /* -= Extending Functions/Callbacks =- */
 
 extension ExtendableEmptyFunction<Return> on Return Function() {
